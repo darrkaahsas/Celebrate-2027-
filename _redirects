@@ -1,0 +1,2 @@
+# Cloudflare Pages: every /wish/<id> URL serves the wish page. The ID stays in the address bar.
+/wish/*  /wish.html  200

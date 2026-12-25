@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Celebrate 2027 — Create a Cinematic New Year Wish</title>
+  <meta name="description" content="Create a premium animated New Year 2027 greeting in Hindi or English, then share a unique link that opens your exact wish.">
+  <meta name="theme-color" content="#0a0614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">Celebrate 2027</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#create">Create</a>
+      <a class="hide-sm" href="#explore">Explore</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow">New Year greeting experience</p>
+      <h1 id="heroTitle">Celebrate 2027</h1>
+      <p>Craft a cinematic New Year wish in Hindi or English, then share a unique link that opens your exact greeting, animation and all.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#create">Create your wish</a>
+        <a class="btn btn-ghost" href="#explore">Explore 20 wishes</a>
+      </div>
+      <div class="countdown-chip" id="heroCountdown" aria-live="off">Counting down to 1 January 2027…</div>
+    </section>
+
+    <!-- 2. Create Your Wish -->
+    <section id="create" aria-labelledby="createTitle">
+      <p class="eyebrow">Step 1 · Create</p>
+      <h2 class="section-title" id="createTitle">Create your wish</h2>
+      <p class="section-sub">Pick an animation, fill in the names, and generate a link only you can create.</p>
+
+      <div id="configNotice" class="notice hidden">
+        Sharing needs the Supabase backend to be set up. Add your project URL and public anon key in <code>js/config.js</code>, then run <code>supabase/schema.sql</code>. See README.md.
+      </div>
+
+      <div class="creator">
+        <form class="glass panel" id="wishForm" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <label for="receiverName">Receiver's name <span class="opt">required</span></label>
+              <input id="receiverName" name="receiverName" maxlength="60" autocomplete="off" placeholder="e.g. Priya" required>
+            </div>
+            <div class="field">
+              <label for="senderName">Your name <span class="opt">required</span></label>
+              <input id="senderName" name="senderName" maxlength="60" autocomplete="off" placeholder="e.g. Rahul" required>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="nickname">Nickname <span class="opt">optional</span></label>
+              <input id="nickname" name="nickname" maxlength="40" autocomplete="off" placeholder="e.g. Pinky">
+            </div>
+            <div class="field">
+              <label for="relationship">Relationship <span class="opt">optional</span></label>
+              <input id="relationship" name="relationship" maxlength="40" autocomplete="off" placeholder="e.g. Best friend, Mom">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="category">Wish category</label>
+              <select id="category" name="category"></select>
+            </div>
+            <div class="field">
+              <label for="language">Language</label>
+              <select id="language" name="language">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="styleLabel">Animation style <span class="opt">choose one</span></label>
+            <div class="styles" id="styleChoices" role="group" aria-labelledby="styleLabel"></div>
+          </div>
+
+          <div class="stage" id="previewStage" aria-label="Live animation preview">
+            <div class="scene hidden" id="previewGift" aria-hidden="true">
+              <div class="gift">
+                <div class="gift-face front"></div><div class="gift-face back"></div>
+                <div class="gift-face left"></div><div class="gift-face right"></div>
+                <div class="gift-face top"></div><div class="gift-face bottom"></div>
+                <div class="gift-ribbon"></div>
+              </div>
+            </div>
+            <div class="stage-text"><b id="previewTitle">Royal Gold Celebration</b><span>Live preview of your selected animation</span></div>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-ghost" id="previewReplay">Replay preview</button>
+          </div>
+
+          <div class="stage-actions" style="margin-top:18px">
+            <button type="submit" class="btn btn-gold" id="generateBtn">Generate my wish</button>
+          </div>
+          <p class="err" id="formError" role="alert"></p>
+        </form>
+
+        <aside class="glass panel" id="resultPanel" aria-live="polite">
+          <div id="emptyResult">
+            <p class="eyebrow">Your greeting appears here</p>
+            <p class="section-sub" style="margin-bottom:0">Fill in the form and press <b>Generate my wish</b>. Your card will play its animation, and you'll get a unique link to share.</p>
+          </div>
+          <div id="resultBox" class="hidden">
+            <div class="greeting animated" id="resultCard"></div>
+            <div class="stage-actions" style="margin-top:16px">
+              <button type="button" class="btn btn-gold" id="shareWishBtn">Share Wish</button>
+              <button type="button" class="btn btn-ghost" id="editWishBtn">Edit &amp; make another link</button>
+              <button type="button" class="btn btn-ghost" id="newWishBtn">Create New Wish</button>
+            </div>
+            <div class="link-box">
+              <code id="resultLinkText"></code>
+              <button type="button" class="btn btn-ghost" id="resultCopyBtn" style="min-height:38px;padding:8px 14px">Copy</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Popular Wishes -->
+    <section id="popular" aria-labelledby="popularTitle">
+      <p class="eyebrow">Step 2 · Inspiration</p>
+      <h2 class="section-title" id="popularTitle">Popular wishes</h2>
+      <p class="section-sub">Tap any wish to load it into the form.</p>
+      <div class="grid" id="popularGrid"></div>
+    </section>
+
+    <!-- 4. Wish Gallery -->
+    <section id="gallery" aria-labelledby="galleryTitle">
+      <p class="eyebrow">Animation styles</p>
+      <h2 class="section-title" id="galleryTitle">Wish gallery</h2>
+      <p class="section-sub">Five cinematic looks. Each one shows a different celebration on your greeting card.</p>
+      <div class="grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- 5. Explore 20 Wishes -->
+    <section id="explore" aria-labelledby="exploreTitle">
+      <p class="eyebrow">Step 3 · Explore</p>
+      <h2 class="section-title" id="exploreTitle">Explore 20 wishes</h2>
+      <p class="section-sub">Every category has a wish in English and Hindi. Tap one to start creating with it.</p>
+      <div class="grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- 6. How It Works -->
+    <section id="how" aria-labelledby="howTitle">
+      <p class="eyebrow">Simple</p>
+      <h2 class="section-title" id="howTitle">How it works</h2>
+      <div class="steps">
+        <div class="glass step"><div class="num">01</div><h3>Choose a style</h3><p>Pick one of five animation styles and watch the live preview.</p></div>
+        <div class="glass step"><div class="num">02</div><h3>Write your wish</h3><p>Add names, pick a category and language. Each wish is personalised.</p></div>
+        <div class="glass step"><div class="num">03</div><h3>Generate the link</h3><p>Your greeting is saved under a unique link that opens exactly this card.</p></div>
+        <div class="glass step"><div class="num">04</div><h3>Share it</h3><p>Send it on WhatsApp, copy the link, or use your phone's share menu.</p></div>
+      </div>
+    </section>
+
+    <!-- 7. Share With Friends -->
+    <section id="share-site" aria-labelledby="shareSiteTitle">
+      <p class="eyebrow">Spread the joy</p>
+      <h2 class="section-title" id="shareSiteTitle">Share Celebrate 2027 with friends</h2>
+      <p class="section-sub">Know someone who loves New Year wishes? Send them this page.</p>
+      <div class="stage-actions">
+        <button type="button" class="btn btn-wa" id="siteWhatsApp">Share on WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="siteCopy">Copy site link</button>
+      </div>
+    </section>
+
+    <!-- 8. About -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title" id="aboutTitle">About Celebrate 2027</h2>
+      <p class="section-sub">Celebrate 2027 is a free New Year greeting site built for families, friends, colleagues and everyone in between. Greetings are saved so that every link opens the exact card its sender made. Visitors never need an account to create or open a wish.</p>
+    </section>
+
+    <!-- 9. Contact -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title" id="contactTitle">Get in touch</h2>
+      <p class="section-sub">Questions, feedback or a broken link? Write to us at <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>.</p>
+    </section>
+  </main>
+
+  <!-- 10. Premium Footer -->
+  <footer class="site-footer">
+    <div class="links">
+      <a href="#create">Create</a><a href="#explore">Explore</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
+    <div>© 2027 Celebrate 2027. Made with love for the New Year.</div>
+  </footer>
+
+  <!-- Ad interstitial: clearly labelled sponsor panel, separate from the real Share actions -->
+  <div class="modal-back" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="glass modal">
+      <button type="button" class="close-x" id="adCloseX" aria-label="Close">×</button>
+      <span class="sponsored-tag">Sponsored</span>
+      <h3 id="adTitle">Before you share</h3>
+      <p>Your wish link is ready. Continuing opens a sponsor page in a new tab. You can also skip it and share right away.</p>
+      <div class="sponsor-box">
+        <p style="margin-bottom:12px">This is an advertisement from a third party and is not part of Celebrate 2027.</p>
+        <button type="button" class="btn btn-ghost" id="adContinue" style="width:100%">Continue to Share</button>
+      </div>
+      <button type="button" class="btn btn-gold" id="adSkip" style="width:100%">Close and share my wish</button>
+      <p class="share-note">Sharing never depends on the sponsor page.</p>
+    </div>
+  </div>
+
+  <!-- Share sheet: the real Share actions. Shares the unique wish URL. -->
+  <div class="modal-back" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="glass modal">
+      <button type="button" class="close-x" id="shareCloseX" aria-label="Close">×</button>
+      <h3 id="shareTitle">Share your wish</h3>
+      <p>Everyone who opens this link sees your exact greeting.</p>
+      <div class="share-actions">
+        <button type="button" class="btn btn-wa" id="shareWa">Share on WhatsApp</button>
+        <button type="button" class="btn btn-gold" id="shareNative">Share…</button>
+        <button type="button" class="btn btn-ghost" id="shareCopy">Copy wish link</button>
+      </div>
+      <div class="link-box"><code id="shareLinkText"></code></div>
+      <p class="share-note" id="shareNote">Opens your phone's share menu where supported.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

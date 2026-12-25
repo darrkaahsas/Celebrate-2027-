@@ -1,0 +1,75 @@
+/* Celebrate 2027 — wish page: opening sequence, reveal and controls. Loaded after style.css. */
+.wish-body { overflow-x: hidden; }
+
+/* Plain message pages (not found) */
+.page-msg { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.page-msg .panel { max-width: 460px; width: 100%; padding: 30px; }
+
+/* Opening sequence */
+.skip-btn { position: absolute; top: 16px; right: 16px; z-index: 5; min-height: 38px; padding: 8px 16px; font-size: 0.85rem; }
+.count-num {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(7rem, 30vw, 14rem); line-height: 1;
+  color: var(--gold-2);
+  text-shadow: 0 0 20px rgba(245, 197, 66, 0.8), 0 0 60px rgba(245, 197, 66, 0.5), 0 10px 40px rgba(0, 0, 0, 0.6);
+  animation: countPop 0.9s cubic-bezier(.2, .9, .3, 1.3) both;
+  transform-style: preserve-3d;
+}
+@keyframes countPop {
+  0% { transform: perspective(600px) translateZ(-200px) rotateX(35deg) scale(0.4); opacity: 0; }
+  60% { transform: perspective(600px) translateZ(20px) rotateX(-6deg) scale(1.05); opacity: 1; }
+  100% { transform: perspective(600px) translateZ(0) rotateX(0) scale(1); opacity: 1; }
+}
+
+.scene.big { width: 110px; height: 110px; margin: 24px auto 96px; transform: scale(1.75); transform-origin: center; }
+.scene.big .gift { animation: spin3d 6s linear infinite; }
+.gift.open { animation: none !important; transform: rotateX(-12deg) rotateY(25deg) scale(1.08); transition: transform 0.9s ease; }
+.gift.open .gift-ribbon { opacity: 0; transform: translateZ(56px) translateY(-140px) rotateZ(25deg); transition: all 0.9s ease; }
+.gift.open .gift-face.top { transform: rotateX(90deg) translateZ(55px) translateY(-40px) rotateX(-40deg); transition: transform 0.9s ease; }
+.gift-hint { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+#openGiftBtn { animation: pulseGlow 2.2s ease-in-out infinite; }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 10px 30px rgba(245, 197, 66, 0.3); }
+  50% { box-shadow: 0 14px 50px rgba(245, 197, 66, 0.75); }
+}
+
+.hny {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 10vw, 5.2rem); line-height: 1.05; margin: 0; padding: 0 12px;
+  background: linear-gradient(90deg, #fff3c4, var(--gold), #ffb3e6, #9ad9ff, var(--gold), #fff3c4);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(245, 197, 66, 0.55));
+  animation: hnyIn 1.3s cubic-bezier(.2, .9, .3, 1) both, shimmer 5s linear infinite;
+}
+@keyframes hnyIn {
+  from { opacity: 0; transform: perspective(800px) translateZ(-120px) scale(0.85); letter-spacing: 0.2em; }
+  to { opacity: 1; transform: none; letter-spacing: normal; }
+}
+@keyframes shimmer { to { background-position: 300% 0; } }
+
+/* Reveal */
+.wish-wrap { max-width: 760px; margin: 0 auto; padding: 16px 0 40px; }
+.wish-wrap .greeting { animation: cardIn 1s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes cardIn { from { opacity: 0; transform: perspective(900px) rotateX(10deg) translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+.toolbar .btn { min-height: 44px; padding: 10px 16px; font-size: 0.92rem; }
+#musicBtn[aria-pressed="true"] { border-color: var(--neon); color: var(--neon); box-shadow: 0 0 18px rgba(0, 245, 255, 0.35); }
+
+/* Full-screen effect layer used for Fireworks and Confetti buttons */
+.fx-overlay { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.fx-overlay .fx-canvas { z-index: 1; }
+
+/* Floating hearts */
+.heart-particle {
+  position: fixed; bottom: -40px; z-index: 60; pointer-events: none; font-size: 26px;
+  animation: heartRise 3.2s ease-out forwards;
+  filter: drop-shadow(0 0 8px rgba(255, 77, 141, 0.6));
+}
+@keyframes heartRise {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), -105vh) scale(1.25) rotate(var(--rot, 0deg)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-particle { display: none; }
+  .count-num, .hny, .wish-wrap .greeting { animation: none !important; }
+}

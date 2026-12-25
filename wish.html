@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Your Celebrate 2027 greeting</title>
+  <meta name="theme-color" content="#0a0614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wish.css">
+</head>
+<body class="wish-body">
+
+  <!-- Loading and error states -->
+  <div id="loading" class="wish-stage">
+    <div class="layer"><p class="eyebrow">Opening your greeting…</p></div>
+  </div>
+  <div id="notFound" class="page-msg hidden">
+    <div class="glass panel">
+      <h1 class="section-title">This greeting is not available</h1>
+      <p class="section-sub" id="notFoundText">The link may be wrong, or the greeting may have been removed.</p>
+      <a class="btn btn-gold" href="index.html">Create your own wish</a>
+    </div>
+  </div>
+
+  <!-- Opening sequence: countdown -> gift -> Happy New Year 2027 -> reveal -->
+  <div id="opening" class="wish-stage hidden" aria-live="polite">
+    <button type="button" class="btn btn-ghost skip-btn" id="skipIntro">Skip intro</button>
+    <div class="layer">
+      <div id="phaseCount" class="hidden">
+        <div class="count-num" id="countNum">3</div>
+      </div>
+      <div id="phaseGift" class="hidden">
+        <div class="scene big" aria-hidden="true">
+          <div class="gift" id="giftBox">
+            <div class="gift-face front"></div><div class="gift-face back"></div>
+            <div class="gift-face left"></div><div class="gift-face right"></div>
+            <div class="gift-face top"></div><div class="gift-face bottom"></div>
+            <div class="gift-ribbon"></div>
+          </div>
+        </div>
+        <p class="gift-hint">A special greeting is waiting for you</p>
+        <button type="button" class="btn btn-gold" id="openGiftBtn">Tap to open your gift</button>
+      </div>
+      <div id="phaseHny" class="hidden">
+        <h1 class="hny">Happy New Year 2027</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- The greeting itself -->
+  <main id="reveal" class="hidden">
+    <div class="wish-wrap">
+      <div class="greeting animated" id="wishCard"></div>
+
+      <div class="toolbar" role="toolbar" aria-label="Greeting actions">
+        <button type="button" class="btn btn-gold" id="shareBtn">Share Wish</button>
+        <button type="button" class="btn btn-ghost" id="musicBtn" aria-pressed="false">Music: Off</button>
+        <button type="button" class="btn btn-ghost" id="fireworksBtn">Fireworks</button>
+        <button type="button" class="btn btn-ghost" id="heartsBtn">Floating hearts</button>
+        <button type="button" class="btn btn-ghost" id="confettiBtn">Confetti</button>
+        <a class="btn btn-ghost" href="index.html">Create New Wish</a>
+        <a class="btn btn-ghost" href="index.html#explore">Explore 20 Wishes</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ad interstitial: sponsored, closable, never required to share -->
+  <div class="modal-back" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="glass modal">
+      <button type="button" class="close-x" id="adCloseX" aria-label="Close">×</button>
+      <span class="sponsored-tag">Sponsored</span>
+      <h3 id="adTitle">Before you share</h3>
+      <p>The wish link is ready. Continuing opens a sponsor page in a new tab. You can also skip it and share right away.</p>
+      <div class="sponsor-box">
+        <p style="margin-bottom:12px">This is an advertisement from a third party and is not part of Celebrate 2027.</p>
+        <button type="button" class="btn btn-ghost" id="adContinue" style="width:100%">Continue to Share</button>
+      </div>
+      <button type="button" class="btn btn-gold" id="adSkip" style="width:100%">Close and share my wish</button>
+      <p class="share-note">Sharing never depends on the sponsor page.</p>
+    </div>
+  </div>
+
+  <!-- Share sheet: shares the unique wish URL -->
+  <div class="modal-back" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="glass modal">
+      <button type="button" class="close-x" id="shareCloseX" aria-label="Close">×</button>
+      <h3 id="shareTitle">Share this wish</h3>
+      <p>Everyone who opens this link sees the same greeting.</p>
+      <div class="share-actions">
+        <button type="button" class="btn btn-wa" id="shareWa">Share on WhatsApp</button>
+        <button type="button" class="btn btn-gold" id="shareNative">Share…</button>
+        <button type="button" class="btn btn-ghost" id="shareCopy">Copy wish link</button>
+      </div>
+      <div class="link-box"><code id="shareLinkText"></code></div>
+      <p class="share-note">Opens your phone's share menu where supported.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/wish.js"></script>
+</body>
+</html>
