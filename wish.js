@@ -132,7 +132,6 @@
     if (burstOnce) fx.burst();
     var entry = { fx: fx, layer: layer };
     overlayFx.push(entry);
-    // Plain setTimeout, so skipping the intro never leaves this effect running.
     setTimeout(function () {
       fx.stop();
       if (layer.parentNode) layer.parentNode.removeChild(layer);
@@ -173,14 +172,13 @@
   function readIdFromUrl() {
     var m = window.location.pathname.match(/\/wish\/([^\/?#]+)/);
     var raw = m ? decodeURIComponent(m[1]) : new URLSearchParams(window.location.search).get('id');
-    return raw && /^[a-z0-9]{4,40}$/i.test(raw) ? raw : null;
+    return raw && raw.length > 0 ? raw : null;
   }
 
   function init() {
     bindControls();
     wishId = readIdFromUrl();
     if (!wishId) { showNotFound('The link looks incomplete. Please check that you copied the whole address.'); return; }
-    if (!CORE.isConfigured()) { showNotFound('This site is not connected to its backend yet, so greetings cannot be loaded.'); return; }
 
     CelebrateShare.bind('shareBtn', function () { return CORE.wishUrl(wishId); });
 
